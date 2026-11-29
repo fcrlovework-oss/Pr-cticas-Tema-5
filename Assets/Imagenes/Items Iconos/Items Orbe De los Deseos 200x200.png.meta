@@ -130,8 +130,8 @@ TextureImporter:
         y: 800
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.50000006, y: 0.41811585}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -152,8 +152,8 @@ TextureImporter:
         y: 800
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.5, y: 0.42441466}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -174,8 +174,8 @@ TextureImporter:
         y: 800
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.468506, y: 0.411817}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -196,8 +196,8 @@ TextureImporter:
         y: 800
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.42441437, y: 0.38032287}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -218,8 +218,8 @@ TextureImporter:
         y: 800
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.48740265, y: 0.36142638}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -236,12 +236,12 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_5
       rect:
         serializedVersion: 2
-        x: 0
-        y: 600
+        x: 1000
+        y: 800
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.5251953, y: 0.4370123}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -258,7 +258,7 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_6
       rect:
         serializedVersion: 2
-        x: 200
+        x: 0
         y: 600
         width: 200
         height: 200
@@ -280,7 +280,7 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_7
       rect:
         serializedVersion: 2
-        x: 400
+        x: 200
         y: 600
         width: 200
         height: 200
@@ -302,7 +302,7 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_8
       rect:
         serializedVersion: 2
-        x: 600
+        x: 400
         y: 600
         width: 200
         height: 200
@@ -324,7 +324,7 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_9
       rect:
         serializedVersion: 2
-        x: 800
+        x: 600
         y: 600
         width: 200
         height: 200
@@ -346,8 +346,8 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_10
       rect:
         serializedVersion: 2
-        x: 0
-        y: 400
+        x: 800
+        y: 600
         width: 200
         height: 200
       alignment: 0
@@ -368,8 +368,8 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_11
       rect:
         serializedVersion: 2
-        x: 200
-        y: 400
+        x: 1000
+        y: 600
         width: 200
         height: 200
       alignment: 0
@@ -390,7 +390,7 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_12
       rect:
         serializedVersion: 2
-        x: 400
+        x: 0
         y: 400
         width: 200
         height: 200
@@ -412,7 +412,7 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_13
       rect:
         serializedVersion: 2
-        x: 600
+        x: 200
         y: 400
         width: 200
         height: 200
@@ -434,7 +434,7 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_14
       rect:
         serializedVersion: 2
-        x: 800
+        x: 400
         y: 400
         width: 200
         height: 200
@@ -456,8 +456,8 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_15
       rect:
         serializedVersion: 2
-        x: 0
-        y: 200
+        x: 600
+        y: 400
         width: 200
         height: 200
       alignment: 0
@@ -478,8 +478,8 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_16
       rect:
         serializedVersion: 2
-        x: 200
-        y: 200
+        x: 800
+        y: 400
         width: 200
         height: 200
       alignment: 0
@@ -500,7 +500,7 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_17
       rect:
         serializedVersion: 2
-        x: 400
+        x: 0
         y: 200
         width: 200
         height: 200
@@ -522,7 +522,7 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_18
       rect:
         serializedVersion: 2
-        x: 600
+        x: 200
         y: 200
         width: 200
         height: 200
@@ -544,12 +544,12 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_19
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 400
+        y: 200
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.5251953, y: 0.55039084}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -566,12 +566,12 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_20
       rect:
         serializedVersion: 2
-        x: 200
-        y: 0
+        x: 600
+        y: 200
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.4748047, y: 0.46850622}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -588,12 +588,12 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_21
       rect:
         serializedVersion: 2
-        x: 400
-        y: 0
+        x: 800
+        y: 200
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.5000002, y: 0.47480503}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -610,12 +610,12 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_22
       rect:
         serializedVersion: 2
-        x: 600
+        x: 0
         y: 0
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.48617065, y: 0.4216336}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -632,12 +632,12 @@ TextureImporter:
       name: Items Orbe De los Deseos 200x200_23
       rect:
         serializedVersion: 2
-        x: 800
+        x: 200
         y: 0
         width: 200
         height: 200
-      alignment: 9
-      pivot: {x: 0.50921965, y: 0.4723413}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -646,6 +646,72 @@ TextureImporter:
       bones: []
       spriteID: 1483edb42845b93429b866c40cd1df35
       internalID: -1575267683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Items Orbe De los Deseos 200x200_24
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07d28f6034d1d4140be68e43291b737c
+      internalID: 1765483817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Items Orbe De los Deseos 200x200_25
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b37e387aa8cbc64e85b9144fa67817d
+      internalID: 596472877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Items Orbe De los Deseos 200x200_26
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 200
+        height: 200
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd97ee1a9b6bb694aad543a267613a84
+      internalID: 154844628
       vertices: []
       indices: 
       edges: []
@@ -683,6 +749,9 @@ TextureImporter:
       Items Orbe De los Deseos 200x200_21: -196327520
       Items Orbe De los Deseos 200x200_22: -1075252683
       Items Orbe De los Deseos 200x200_23: -1575267683
+      Items Orbe De los Deseos 200x200_24: 1765483817
+      Items Orbe De los Deseos 200x200_25: 596472877
+      Items Orbe De los Deseos 200x200_26: 154844628
       Items Orbe De los Deseos 200x200_3: 1404134473
       Items Orbe De los Deseos 200x200_4: 716329220
       Items Orbe De los Deseos 200x200_5: -457417257

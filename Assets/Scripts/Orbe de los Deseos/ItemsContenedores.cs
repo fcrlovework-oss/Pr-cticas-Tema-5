@@ -4,7 +4,11 @@ using UnityEngine;
 public class ItemsContenedores : ItemsInventario, IUsarItemOrbe
 {
     #region Atributos Públicos:
+    public int NumeroObjetosObtenibles {  get; set; }
+    #endregion
 
+    #region Atributos Privados:
+    private ItemsInventario[] _itemsAlmacenados;
     #endregion
 
     #region Atributos Privados:

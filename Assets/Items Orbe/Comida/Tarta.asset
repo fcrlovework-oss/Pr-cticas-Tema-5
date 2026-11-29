@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32140060e1663a548a5afee84a793cc6, type: 3}
+  m_Name: Tarta
+  m_EditorClassIdentifier: Assembly-CSharp::ItemsOrbeDeseos.ItemsComida
+  <Nombre>k__BackingField: Tarta
+  <Descripcion>k__BackingField: Una rica tarta de choclate. Al comerla obtienes 40
+    puntos de energia.
+  <Cantidad>k__BackingField: 0
+  <Icono>k__BackingField: {fileID: 2006910691, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
+  <Dificultad>k__BackingField: Alta
+  <Precio>k__BackingField: 20
+  <Combinable>k__BackingField: 0
+  <ItemEspecial>k__BackingField: 0
+  <ObjetoCombible>k__BackingField: {fileID: 0}
+  <ObjetoResultante>k__BackingField: {fileID: 0}
+  <Energia>k__BackingField: 40

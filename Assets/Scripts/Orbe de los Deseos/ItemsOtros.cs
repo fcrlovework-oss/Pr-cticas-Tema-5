@@ -4,7 +4,11 @@ using UnityEngine;
 public class ItemsOtros : ItemsInventario, IUsarItemOrbe
 {
     #region Atributos Públicos:
-    [field: SerializeField] public bool Usable { get; set; }
+    public bool Usable { get; set; }
+    public bool HaceDaño { get; set; }
+    public bool DaVida { get; set; }
+    public int Energia { get; set; }
+    public int Daño { get; set; }
     #endregion
 
     #region Atributos Privados:

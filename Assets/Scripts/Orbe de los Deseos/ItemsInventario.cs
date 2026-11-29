@@ -9,6 +9,7 @@ namespace ItemsOrbeDeseos
     {
         #region Atributos Públicos:
         [field: SerializeField] public int Precio { get; set; }
+        [field: SerializeField] public bool ItemEspecial { get; set; }
         [field: SerializeField] public bool Combinable { get; set; }
         [field: SerializeField] public ItemsInventario ObjetoCombible { get; set; }
         [field: SerializeField] public ItemsInventario ObjetoResultante { get; set; }

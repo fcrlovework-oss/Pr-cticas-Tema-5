@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ce24d99e143a01447bc73efe764be2cc, type: 3}
-  m_Name: Luz Dorada
+  m_Name: 5. Luz Dorada
   m_EditorClassIdentifier: Assembly-CSharp::ItemsOrbeDeseos.ItemLuces
   <Nombre>k__BackingField: Luz Dorada
   <Descripcion>k__BackingField: Esta luz puede dar lugar a objetos de rango alto.
-  <Cantidad>k__BackingField: 0
-  <Icono>k__BackingField: {fileID: 596472877, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
+  <Cantidad>k__BackingField: 5
+  <Icono>k__BackingField: {fileID: 154844628, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Alta
   <PrecioDeCompra>k__BackingField: 20
   <IconoMezcla>k__BackingField: {fileID: 716329220, guid: a02351f493ba6c84598444bf65a17db4, type: 3}

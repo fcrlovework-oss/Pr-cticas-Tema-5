@@ -22,7 +22,7 @@ public class BotonIngrediente : MonoBehaviour
 
         }
 	}
-    public event Action <ItemLuces> AlpulsarIngrediente;
+    public event Action <ItemLuces, BotonIngrediente> AlpulsarIngrediente;
 	#endregion
 
 	#region Atributos Privados:
@@ -30,6 +30,7 @@ public class BotonIngrediente : MonoBehaviour
 	private Image iconoBoton;
 	private TextMeshProUGUI _descripcionBoton;
     private Button _botonIgrediente;
+    private BotonIngrediente _botonActual;
     #endregion
 
     #region Métodos Básicos:
@@ -38,11 +39,15 @@ public class BotonIngrediente : MonoBehaviour
         iconoBoton = transform.Find("Icono").GetComponentInChildren<Image>();
         _descripcionBoton = GetComponentInChildren<TextMeshProUGUI>();
         _botonIgrediente= GetComponent<Button>();
-        _botonIgrediente.onClick.AddListener(() =>AlpulsarIngrediente?.Invoke(_itemLuz));
+        _botonActual = GetComponent<BotonIngrediente>();
+        _botonIgrediente.onClick.AddListener(() =>AlpulsarIngrediente?.Invoke(_itemLuz, _botonActual));
     }
     #endregion
 
     #region Métodos Personalizados:
-
+    public void ActualizarCantidad()
+    {
+        _descripcionBoton.text = _itemLuz.Cantidad.ToString();
+    }
     #endregion
 }

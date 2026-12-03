@@ -32,7 +32,7 @@ public class BotonIngredientesMezcla : MonoBehaviour
 
         }
     }
-    public event Action<ItemLuces> AlpulsarIngrediente;
+    public event Action <BotonIngredientesMezcla, BotonIngrediente> AlpulsarIngredienteMezcla;
     #endregion
 
     #region Atributos Privados:
@@ -40,6 +40,8 @@ public class BotonIngredientesMezcla : MonoBehaviour
     private Image _iconoItemIngrediente;
     private TextMeshProUGUI _descripcionIngrediente;
     private Button _botonIgrediente;
+    private BotonIngrediente _itemPanelIngredientes;
+    private BotonIngredientesMezcla _botonMezcla;
     #endregion
 
     #region Métodos Básicos:
@@ -48,14 +50,15 @@ public class BotonIngredientesMezcla : MonoBehaviour
         _iconoItemIngrediente = transform.Find("Icono Ingrediente").GetComponentInChildren<Image>();
         _descripcionIngrediente = GetComponentInChildren<TextMeshProUGUI>();
         _botonIgrediente = GetComponent<Button>();
-        _botonIgrediente.onClick.AddListener(() => AlpulsarIngrediente?.Invoke(_itemIngrediente));
+        _botonMezcla = GetComponent<BotonIngredientesMezcla>();
+        _botonIgrediente.onClick.AddListener(() => AlpulsarIngredienteMezcla?.Invoke(_botonMezcla, _itemPanelIngredientes));
     }
     #endregion
 
     #region Métodos Personalizados:
-    public void ActivarIconoIngrediente()
+    public void VincularPanelIngrente(BotonIngrediente botonItemPanelItem)
     {
-
+        _itemPanelIngredientes = botonItemPanelItem;
     }
 
     #endregion

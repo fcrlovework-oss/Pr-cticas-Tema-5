@@ -338,6 +338,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 25141056}
+  - component: {fileID: 25141060}
   - component: {fileID: 25141059}
   - component: {fileID: 25141058}
   - component: {fileID: 25141057}
@@ -449,6 +450,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 25141055}
   m_CullTransparentMesh: 1
+--- !u!114 &25141060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25141055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd4c9048fa7c6f48adc26e548275c1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonMezclar
+  _lucesMezcla:
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &30460491
 GameObject:
   m_ObjectHideFlags: 0
@@ -1156,7 +1172,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: Descripcion Item
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 34c57846d7c655e419c2a57b6fa8e2a4, type: 2}
   m_sharedMaterial: {fileID: 3524720616046213718, guid: 34c57846d7c655e419c2a57b6fa8e2a4, type: 2}
@@ -1389,8 +1405,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 10.6, y: -43.4169}
-  m_SizeDelta: {x: 64.752, y: 23.6425}
+  m_AnchoredPosition: {x: 12.8716, y: -43.4169}
+  m_SizeDelta: {x: 69.295, y: 23.6425}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &529194731
 MonoBehaviour:
@@ -1412,7 +1428,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Luz Roja
+  m_text: Luz roja
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 34c57846d7c655e419c2a57b6fa8e2a4, type: 2}
   m_sharedMaterial: {fileID: 3524720616046213718, guid: 34c57846d7c655e419c2a57b6fa8e2a4, type: 2}
@@ -3237,6 +3253,7 @@ MonoBehaviour:
   _ingredienteMezcla:
   - {fileID: 12087184}
   - {fileID: 57590732}
+  _mezclamosIngredientes: {fileID: 25141060}
 --- !u!4 &1407127266
 Transform:
   m_ObjectHideFlags: 0

@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7619632577768968573}
+  - component: {fileID: -7681614112916485105}
   - component: {fileID: 3815281696213263271}
   - component: {fileID: 1660087459194181914}
   - component: {fileID: 421331475781472249}
@@ -39,6 +40,18 @@ RectTransform:
   m_AnchoredPosition: {x: 152.0364, y: -23.067}
   m_SizeDelta: {x: 64.2, y: 55.6}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &-7681614112916485105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3634202084465234598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f570025068404f4aa6e274c5cc8bebb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonItemInventario
 --- !u!222 &3815281696213263271
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -133,7 +146,7 @@ GameObject:
   - component: {fileID: 3841941738958266250}
   - component: {fileID: 437450169311083668}
   m_Layer: 5
-  m_Name: Image
+  m_Name: IconoItem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

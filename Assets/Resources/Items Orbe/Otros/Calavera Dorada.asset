@@ -15,10 +15,10 @@ MonoBehaviour:
   <Nombre>k__BackingField: Calavera Dorada
   <Descripcion>k__BackingField: "Extra\xF1a calavera de elevado Valor"
   <Cantidad>k__BackingField: 0
-  <Icono>k__BackingField: {fileID: -158617347, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
+  <Icono>k__BackingField: {fileID: -1912509002, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Alta
   <Precio>k__BackingField: 200
-  <Combinable>k__BackingField: 0
   <ItemEspecial>k__BackingField: 0
+  <Combinable>k__BackingField: 0
   <ObjetoCombible>k__BackingField: {fileID: 0}
   <ObjetoResultante>k__BackingField: {fileID: 0}

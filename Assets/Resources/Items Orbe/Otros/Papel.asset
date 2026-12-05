@@ -15,10 +15,10 @@ MonoBehaviour:
   <Nombre>k__BackingField: Papel
   <Descripcion>k__BackingField: "Quizas puedas escribir algo en \xE9l."
   <Cantidad>k__BackingField: 0
-  <Icono>k__BackingField: {fileID: -318247306, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
+  <Icono>k__BackingField: {fileID: 431356078, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Baja
   <Precio>k__BackingField: 10
-  <Combinable>k__BackingField: 0
   <ItemEspecial>k__BackingField: 0
+  <Combinable>k__BackingField: 0
   <ObjetoCombible>k__BackingField: {fileID: 0}
   <ObjetoResultante>k__BackingField: {fileID: 0}

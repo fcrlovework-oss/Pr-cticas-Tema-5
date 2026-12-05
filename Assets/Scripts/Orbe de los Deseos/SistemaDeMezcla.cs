@@ -1,4 +1,5 @@
 using ItemsOrbeDeseos;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,8 @@ public class SistemaDeMezcla : MonoBehaviour
 {
     #region Atributos Públicos:
     public ItemsInventario ItemElegido {  get; set; }
+
+    public event Action <ItemsInventario> ItemGenerado;
 
     #endregion
 
@@ -44,12 +47,18 @@ public class SistemaDeMezcla : MonoBehaviour
     {
         do
         {
-            int numero = Random.Range(0, _arrayItemsElegidos.Count);
+            int numero = UnityEngine.Random.Range(0, _arrayItemsElegidos.Count);
             ItemElegido = _arrayItemsElegidos[numero];
+            Debug.Log("Tipo: " + ItemElegido.GetType().Name);
+            Debug.Log("Dificultad: " + ItemElegido.Dificultad);
+            Debug.Log("Es ItemsOtros: " + (ItemElegido is ItemsOtros));
+
 
         }
         while (ItemElegido.Dificultad == "Alta" && ItemElegido is ItemsOtros);
         _arrayItemsElegidos.Clear();
+
+        ItemGenerado?.Invoke(ItemElegido);
     }
     #endregion
 

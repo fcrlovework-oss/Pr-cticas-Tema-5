@@ -15,10 +15,10 @@ MonoBehaviour:
   <Nombre>k__BackingField: Varita
   <Descripcion>k__BackingField: Con ella puedes curarte o hacer hechizos.
   <Cantidad>k__BackingField: 0
-  <Icono>k__BackingField: {fileID: 431356078, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
+  <Icono>k__BackingField: {fileID: -158617347, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Alta
   <Precio>k__BackingField: 100
-  <Combinable>k__BackingField: 1
   <ItemEspecial>k__BackingField: 0
+  <Combinable>k__BackingField: 1
   <ObjetoCombible>k__BackingField: {fileID: 11400000, guid: 0e3fd37d44f5c9a40bcc81a89b84a8d7, type: 2}
   <ObjetoResultante>k__BackingField: {fileID: 11400000, guid: 55fa43867d80dc8468bb8dfbb9b7d25a, type: 2}

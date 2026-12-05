@@ -15,11 +15,11 @@ MonoBehaviour:
   <Nombre>k__BackingField: Arroz
   <Descripcion>k__BackingField: Arroz blanco. Al comerlo obtienes 25 puntos de energia.
   <Cantidad>k__BackingField: 0
-  <Icono>k__BackingField: {fileID: -1974805521, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
+  <Icono>k__BackingField: {fileID: 263473226, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Media
   <Precio>k__BackingField: 10
-  <Combinable>k__BackingField: 0
   <ItemEspecial>k__BackingField: 0
+  <Combinable>k__BackingField: 0
   <ObjetoCombible>k__BackingField: {fileID: 0}
   <ObjetoResultante>k__BackingField: {fileID: 0}
   <Energia>k__BackingField: 25

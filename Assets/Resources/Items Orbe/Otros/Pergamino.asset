@@ -16,10 +16,10 @@ MonoBehaviour:
   <Descripcion>k__BackingField: "Contiene un hechizo en su interior. \xBFC\xF3mo
     se activar\xE1?"
   <Cantidad>k__BackingField: 0
-  <Icono>k__BackingField: {fileID: 431356078, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
+  <Icono>k__BackingField: {fileID: -372690243, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Alta
   <Precio>k__BackingField: 80
-  <Combinable>k__BackingField: 0
   <ItemEspecial>k__BackingField: 1
+  <Combinable>k__BackingField: 0
   <ObjetoCombible>k__BackingField: {fileID: 0}
   <ObjetoResultante>k__BackingField: {fileID: 0}

@@ -1,4 +1,5 @@
 using ItemsOrbeDeseos;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class EventSystemOrbe : MonoBehaviour
@@ -32,6 +33,7 @@ public class EventSystemOrbe : MonoBehaviour
 		_uiOrbe.AñadesIngredienteALaOrbe += (luz, botonLuz, arrayBotones) => AñadesIngredienteOrbe(luz, botonLuz, arrayBotones);
         _mezclaIngredientes.DevuelvesIngredienteMezcla += (ItemMezcla, botonIngredienteItem) => DevuelvoIngredienteMezcla(ItemMezcla, botonIngredienteItem);
         _uiOrbe.AlPulsarbotonMezcla += (botonIngrediente1, botonIngrediente2, botonMezcla) => MezclamosIngredientes(botonIngrediente1, botonIngrediente2, botonMezcla);
+        _sistemaDeMezcla.ItemGenerado += (item) => AlGenerarItem(item);
     }
 
     private void AñadesIngredienteOrbe(ItemLuces luz, BotonIngrediente botonLuz, BotonIngredientesMezcla[]arrayBotones )
@@ -56,6 +58,11 @@ public class EventSystemOrbe : MonoBehaviour
             botonIngrediente1.ItemIngrediente = null;
             botonIngrediente2.ItemIngrediente = null;
         }
+    }
+
+    private void AlGenerarItem(ItemsInventario itemGenerado)
+    {
+        _uiOrbe.CreandoBotonesInventario(itemGenerado);
     }
 
     #endregion

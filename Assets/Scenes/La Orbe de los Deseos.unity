@@ -1953,6 +1953,50 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &817120374
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 817120376}
+  - component: {fileID: 817120375}
+  m_Layer: 0
+  m_Name: Jugador
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &817120375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817120374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39ad20878b0d4df4e9b996cebed84d1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Jugador
+--- !u!4 &817120376
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817120374}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 498.53308, y: 217.05154, z: -17.93371}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &859143631
 GameObject:
   m_ObjectHideFlags: 0
@@ -2625,6 +2669,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e220f69081a8da47857133f87d4480c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIControlerOrbe
+  _energiaJugador: {fileID: 57877716}
+  _monedasJugador: {fileID: 564342408}
   _prefabBotonIngrediente: {fileID: 4296697719054570787, guid: e75a1fe5610292a4994ea75f05955783, type: 3}
   _panelIngredientes: {fileID: 1553022693}
   _ingredienteMezcla:
@@ -3250,6 +3296,7 @@ MonoBehaviour:
   _copiandoItems: {fileID: 314694727}
   _mezclaIngredientes: {fileID: 1977045780}
   _sistemaDeMezcla: {fileID: 1977045781}
+  _jugador: {fileID: 817120375}
 --- !u!4 &1977045779
 Transform:
   m_ObjectHideFlags: 0
@@ -3560,6 +3607,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 813373931}
   - {fileID: 1310056675}
+  - {fileID: 817120376}
   - {fileID: 314694728}
   - {fileID: 1977045779}
   - {fileID: 1407127266}

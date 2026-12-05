@@ -49,11 +49,6 @@ public class SistemaDeMezcla : MonoBehaviour
         {
             int numero = UnityEngine.Random.Range(0, _arrayItemsElegidos.Count);
             ItemElegido = _arrayItemsElegidos[numero];
-            Debug.Log("Tipo: " + ItemElegido.GetType().Name);
-            Debug.Log("Dificultad: " + ItemElegido.Dificultad);
-            Debug.Log("Es ItemsOtros: " + (ItemElegido is ItemsOtros));
-
-
         }
         while (ItemElegido.Dificultad == "Alta" && ItemElegido is ItemsOtros);
         _arrayItemsElegidos.Clear();

@@ -9,12 +9,16 @@ public class UIControlerOrbe : MonoBehaviour
 {
     #region Propiedades:
     public event Action <ItemLuces, BotonIngrediente, BotonIngredientesMezcla[]> AñadesIngredienteALaOrbe;
-    public event Action <BotonIngredientesMezcla, BotonIngredientesMezcla, BotonMezclar> AlPulsarbotonMezcla;
+    public event Action <BotonIngredientesMezcla, BotonIngredientesMezcla, BotonMezclar, BotonItemInventario[]> AlPulsarbotonMezcla;
     //public event Action  AlPulsarbotonInventario;
 
     #endregion
 
     #region Atributos Privados:
+    [Header("Panel Energia y Monedas")]
+    [SerializeField] private TextMeshProUGUI _energiaJugador;
+    [SerializeField] private TextMeshProUGUI _monedasJugador;
+
     [Header("Panel Ingredientes")]
     [SerializeField]private BotonIngrediente _prefabBotonIngrediente;
     [SerializeField]private Transform _panelIngredientes;
@@ -35,8 +39,8 @@ public class UIControlerOrbe : MonoBehaviour
     #region Métodos Básicos:
     private void Awake()
     {
-        _mezclamosIngredientes.AlMezclar += () => AlPulsarbotonMezcla?.Invoke(_ingredienteMezcla[0], _ingredienteMezcla[1], _mezclamosIngredientes);
         _arrayBotonesInventario = new BotonItemInventario[12];
+        _mezclamosIngredientes.AlMezclar += () => AlPulsarbotonMezcla?.Invoke(_ingredienteMezcla[0], _ingredienteMezcla[1], _mezclamosIngredientes, _arrayBotonesInventario);
     }
     #endregion
 
@@ -55,11 +59,8 @@ public class UIControlerOrbe : MonoBehaviour
 
     public void CreandoBotonesInventario(ItemsInventario itemAdquirido)
     {
-        Debug.Log("He entrado en el método");
         for (int i = 0; i < _arrayBotonesInventario.Length; i++)
         {
-            Debug.Log(_arrayBotonesInventario[i] == null);
-
             if (_arrayBotonesInventario[i] == null)
             {
                 BotonItemInventario nuevoBotonItem = Instantiate(_prefabBotonInventario, _panelInventario);
@@ -70,6 +71,12 @@ public class UIControlerOrbe : MonoBehaviour
             }
             
         }
+    }
+
+    public void ActualizandoEnergiaYMonedasJugador(int Energia, int Monedas)
+    {
+        _energiaJugador.text = Energia.ToString();
+        _monedasJugador.text = Monedas.ToString();
     }
     #endregion
 }

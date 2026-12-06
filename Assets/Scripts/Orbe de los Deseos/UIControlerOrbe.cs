@@ -32,6 +32,9 @@ public class UIControlerOrbe : MonoBehaviour
     [SerializeField]private BotonItemInventario _prefabBotonInventario;
     [SerializeField]private BotonItemInventario [] _arrayBotonesInventario = new BotonItemInventario[12];
     [SerializeField]private TextMeshProUGUI _descripcionItems;
+    [SerializeField]private BotonesUsarYVender _botonUsar;
+    [SerializeField]private BotonesUsarYVender _botonVender;
+
 
 
     #endregion

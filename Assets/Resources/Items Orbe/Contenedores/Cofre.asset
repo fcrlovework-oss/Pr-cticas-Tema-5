@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Cofre
   m_EditorClassIdentifier: Assembly-CSharp::ItemsContenedores
   <Nombre>k__BackingField: Cofre
-  <Descripcion>k__BackingField: "Para abrirlo necesitar\xE1s una llave."
+  <Descripcion>k__BackingField: "Para abrirlo necesitar\xE1s una llave.\nPuedes venderlo
+    por 150 monedas.\nPuedes venderlo por 150 monedas."
   <Cantidad>k__BackingField: 0
   <Icono>k__BackingField: {fileID: -196327520, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Alta
@@ -22,3 +23,7 @@ MonoBehaviour:
   <Combinable>k__BackingField: 0
   <ObjetoCombible>k__BackingField: {fileID: 0}
   <ObjetoResultante>k__BackingField: {fileID: 0}
+  <NumeroObjetosObtenibles>k__BackingField: 1
+  <ObjetosContenidos>k__BackingField:
+  - {fileID: 11400000, guid: ecc1512d8724ff8469201009ae36f687, type: 2}
+  - {fileID: 11400000, guid: f0fbdfab3a59a544caef375266d261af, type: 2}

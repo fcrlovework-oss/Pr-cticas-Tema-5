@@ -1,16 +1,17 @@
 using ItemsOrbeDeseos;
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class ItemsOtros : ItemsInventario, IUsarItemOrbe
 {
     #region Atributos Públicos:
-    public bool Usable { get; set; }
-    public bool HaceDaño { get; set; }
-    public bool DaVida { get; set; }
-    public int Energia { get; set; }
-    public int Daño { get; set; }
+    [field: SerializeField] public bool Usable { get; set; }
+    [field: SerializeField] public bool HaceDaño { get; set; }
+    [field: SerializeField] public bool DaVida { get; set; }
+    [field: SerializeField] public int Energia { get; set; }
+    [field: SerializeField] public int Daño { get; set; }
 
     public event Action<int> AlUsarElItem;
     #endregion
@@ -24,6 +25,10 @@ public class ItemsOtros : ItemsInventario, IUsarItemOrbe
     {
         Descripcion += "\nPuedes venderlo por " + Precio + " monedas.";
     }
+    #endregion
+
+    #region Métodos Privados:
+    
     #endregion
 
     #region Métodos Públicos:

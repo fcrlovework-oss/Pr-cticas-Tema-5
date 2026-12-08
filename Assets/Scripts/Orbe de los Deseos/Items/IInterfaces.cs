@@ -15,7 +15,8 @@ namespace ItemsOrbeDeseos
     public interface IUsarItemContenedor
     {
         #region Métodos Públicos
-        public void Usar_Abrir(ItemsInventario[] ItemsTotalesPartida, TextMeshProUGUI textoDescripcion);
+        public event Action<ItemsInventario[]> AlAbrirContenedor;
+        public void Usar_Abrir(ItemsInventario[] ItemsTotalesPartida, TextMeshProUGUI textoDescripcion, BotonItemInventario[] arrayBotonesItems);
         #endregion
     }
 
@@ -28,7 +29,7 @@ namespace ItemsOrbeDeseos
     public interface ICombinarItemOrbe
     {
         #region Métodos Públicos
-        public void Combinar(BotonItemInventario[] itemsInventario, ItemsInventario itemActual, TextMeshProUGUI descripcionTexto);
+        public void Combinar(BotonItemInventario[] itemsInventario, TextMeshProUGUI descripcionTexto, ItemsInventario[] itemsPartida);
         #endregion
     }
     public interface IComprar

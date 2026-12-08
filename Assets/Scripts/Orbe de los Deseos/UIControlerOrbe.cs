@@ -85,6 +85,11 @@ public class UIControlerOrbe : MonoBehaviour
         }
     }
 
+    public void CambiarDescripcionGeneral(string texto)
+    {
+        _descripcionItems.text = texto;
+    }
+
     public void ActualizandoEnergiaYMonedasJugador(int Energia, int Monedas)
     {
         _energiaJugador.text = Energia.ToString();

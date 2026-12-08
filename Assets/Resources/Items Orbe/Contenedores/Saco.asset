@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: Saco
   m_EditorClassIdentifier: Assembly-CSharp::ItemsContenedores
   <Nombre>k__BackingField: Saco
-  <Descripcion>k__BackingField: Al usarlo puede obtener objetos de rango bajo.
+  <Descripcion>k__BackingField: 'Al usarlo puede obtener objetos de rango bajo.
+
+    Puedes
+    venderlo por 20 monedas.'
   <Cantidad>k__BackingField: 0
   <Icono>k__BackingField: {fileID: -2001607778, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Baja
@@ -22,3 +25,4 @@ MonoBehaviour:
   <Combinable>k__BackingField: 0
   <ObjetoCombible>k__BackingField: {fileID: 0}
   <ObjetoResultante>k__BackingField: {fileID: 0}
+  <NumeroObjetosObtenibles>k__BackingField: 2

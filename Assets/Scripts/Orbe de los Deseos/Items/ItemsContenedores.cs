@@ -20,7 +20,9 @@ public class ItemsContenedores : ItemsInventario, IUsarItemContenedor
     #region Atributos Privados:
     private List <ItemsInventario> _itemsAlmacenados = new List <ItemsInventario>();
     private int _espaciosLibresInventario;
-    private ItemsInventario[] _itemsObtenidos; 
+    private ItemsInventario[] _itemsObtenidos;
+
+    private string _descripcionAAñadir;
     #endregion
 
     #region Atributos Privados:
@@ -30,8 +32,8 @@ public class ItemsContenedores : ItemsInventario, IUsarItemContenedor
     #region Métodos Básicos:
     private void Awake()
     {
-        //****Corregir descripciones, hay que combrobar que no tenga este texto el string. ******
-        Descripcion += "\nPuedes venderlo por " + Precio + " monedas.";
+        _descripcionAAñadir = "\nPuedes venderlo por " + Precio + " monedas.";
+        ActualizarDescripcion(_descripcionAAñadir);
 
         _itemsObtenidos = new ItemsInventario[NumeroObjetosObtenibles];
     }

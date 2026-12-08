@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Fecha
   m_EditorClassIdentifier: Assembly-CSharp::ItemsOrbeDeseos.ItemsArmas
   <Nombre>k__BackingField: Flecha
-  <Descripcion>k__BackingField: Al usarla puede darte o quitarte 20 puntos de energia.
-    La puedes vender por 15 monedas.
+  <Descripcion>k__BackingField: 
   <Cantidad>k__BackingField: 0
   <Icono>k__BackingField: {fileID: 1689909896, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Baja

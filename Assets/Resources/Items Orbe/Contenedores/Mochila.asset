@@ -13,10 +13,7 @@ MonoBehaviour:
   m_Name: Mochila
   m_EditorClassIdentifier: Assembly-CSharp::ItemsContenedores
   <Nombre>k__BackingField: Mochila
-  <Descripcion>k__BackingField: 'Al usarlo puede obtener objetos de rango medio.
-
-    Puedes
-    venderlo por 30 monedas.'
+  <Descripcion>k__BackingField: Al usarlo puede obtener objetos de rango medio.
   <Cantidad>k__BackingField: 0
   <Icono>k__BackingField: {fileID: -107913518, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Media
@@ -26,3 +23,4 @@ MonoBehaviour:
   <ObjetoCombible>k__BackingField: {fileID: 0}
   <ObjetoResultante>k__BackingField: {fileID: 0}
   <NumeroObjetosObtenibles>k__BackingField: 3
+  <ObjetosContenidos>k__BackingField: []

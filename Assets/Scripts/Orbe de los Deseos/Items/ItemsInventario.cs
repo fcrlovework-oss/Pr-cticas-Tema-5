@@ -31,12 +31,22 @@ namespace ItemsOrbeDeseos
         #endregion
 
         #region Métodos Públicos:
+        //Este metodo detalla los valores concretos de cada item en su descripción:
+        public void ActualizarDescripcion(string textoAñadido)
+        {
+            if (!Descripcion.Contains(textoAñadido))
+            {
+                Descripcion += textoAñadido;
+            }
+        }
+
+        //Metodo para vender:
         public void Vender(TextMeshProUGUI textoVenta)
         {
             textoVenta.text = "¡Ganaste " + Precio + " monedas!";
         }
 
-        
+        //Metodo para combinar Items:
         public void Combinar(BotonItemInventario[] itemsInventario, TextMeshProUGUI descripcionTexto, ItemsInventario[] itemsPartida)
         {
             //Asignamos un objeto resultante en caso de que el combinado sea un contenedor.
@@ -50,9 +60,6 @@ namespace ItemsOrbeDeseos
                 {
                     if (itemsInventario[i] != null)
                     {
-                        Debug.Log("vuelta hecha" );
-
-
                         if (itemsInventario[i].ItemInventario.Nombre == ObjetoCombible.Nombre)
                         {
                             Debug.Log(ObjetoCombible.Nombre + "1");
@@ -62,10 +69,7 @@ namespace ItemsOrbeDeseos
                         }
                         else descripcionTexto.text = "No tienes el Item combinable...";
                     }
-                }
-
-                
-               
+                }                   
             }
             else Debug.LogError("Algun items de combinacion es null" + ObjetoCombible.Nombre);
         }
@@ -75,22 +79,10 @@ namespace ItemsOrbeDeseos
             //Asignamos un objeto resultante en caso de que el combinado sea un contenedor.
             if (ObjetoResultante == null)
             {
-                if (ItemEspecial)
+                if (ItemEspecial && ObjetoCombible is ItemsContenedores itemContenedor)
                 {
-                    if (ObjetoCombible is ItemsContenedores itemContenedor)
-                    {
-                        int itemAleatorio = UnityEngine.Random.Range(0, itemContenedor.ObjetosContenidos.Length);
-                        ObjetoResultante = itemContenedor.ObjetosContenidos[itemAleatorio];
-
-                        //List<ItemsInventario> itemSeleccionados = new List<ItemsInventario>();
-                        //for (int i = 0; i < itemsPartida.Length; i++)
-                        //{
-                        //    if (itemsPartida[i] is ItemsOtros && itemsPartida[i].Dificultad == "Alta")
-                        //        itemSeleccionados.Add(itemsPartida[i]);
-                        //}
-                        //int itemAleatorio = UnityEngine.Random.Range(0, itemSeleccionados.Count);
-                        //ObjetoResultante = itemSeleccionados[itemAleatorio];
-                    }
+                    int itemAleatorio = UnityEngine.Random.Range(0, itemContenedor.ObjetosContenidos.Length);
+                    ObjetoResultante = itemContenedor.ObjetosContenidos[itemAleatorio];
                 }
             }
         }

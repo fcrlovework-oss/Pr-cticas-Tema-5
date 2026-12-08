@@ -17,13 +17,14 @@ public class ItemsOtros : ItemsInventario, IUsarItemOrbe
     #endregion
 
     #region Atributos Privados:
-
+    private string _descripcionAAñadir;
     #endregion
 
     #region Métodos Básicos:
     private void Awake()
     {
-        Descripcion += "\nPuedes venderlo por " + Precio + " monedas.";
+        _descripcionAAñadir = "\nPuedes venderlo por " + Precio + " monedas.";
+        ActualizarDescripcion(_descripcionAAñadir);
     }
     #endregion
 
@@ -36,7 +37,16 @@ public class ItemsOtros : ItemsInventario, IUsarItemOrbe
     {
         if (Usable)
         {
-
+            if (HaceDaño)
+            {
+                AlUsarElItem?.Invoke(-Daño);
+                DescripcionUso.text = "¡Recibiste " + Daño + " puntos de daño!.";
+            }
+            else if (DaVida)
+            {
+                AlUsarElItem?.Invoke(Energia);
+                DescripcionUso.text = "¡Recibiste " + Energia + " puntos de energía!.";
+            }
         }
         else DescripcionUso.text = "No puedes usar este item.";
     }

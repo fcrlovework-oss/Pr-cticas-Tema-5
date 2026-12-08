@@ -15,20 +15,20 @@ namespace ItemsOrbeDeseos
         #endregion
 
         #region Atributos Privados:
-
+        private string _descripcionAAñadir;
         #endregion
 
         #region Métodos Básicos:
         private void Awake()
         {
-            Descripcion += " obtendrás " + Energia + " puntos de Energia. \nPuedes verderlo por " + Precio + " monedas.";
+            _descripcionAAñadir = " obtendrás " + Energia + " puntos de Energia. \nPuedes verderlo por " + Precio + " monedas.";
+            ActualizarDescripcion(_descripcionAAñadir);
         }
         #endregion
 
         #region Métodos Públicos:
         public void Usar(TextMeshProUGUI DescripcionUso)
-	    {
-            
+	    {  
             AlUsarElItem?.Invoke(Energia);
             DescripcionUso.text = "¡Recibiste " + Energia + " puntos de energía!.";
         }

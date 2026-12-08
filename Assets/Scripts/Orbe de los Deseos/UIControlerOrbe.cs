@@ -28,9 +28,12 @@ public class UIControlerOrbe : MonoBehaviour
     [Header("Panel Orbe")]
     [SerializeField]private BotonIngredientesMezcla [] _ingredienteMezcla = new BotonIngredientesMezcla[2];
     [SerializeField]private BotonMezclar _mezclamosIngredientes;
+    private Button _botonMezclar;
 
     [Header("Panel Inventario")]
+    [SerializeField]private Button _botonAccesoInventario;
     [SerializeField]private Transform _panelInventario;
+    [SerializeField]private Transform _panelPrincipalInventario;
     [SerializeField]private BotonItemInventario _prefabBotonInventario;
     [SerializeField]private BotonItemInventario [] _arrayBotonesInventario = new BotonItemInventario[12];
     [SerializeField]private TextMeshProUGUI _descripcionItems;
@@ -38,19 +41,51 @@ public class UIControlerOrbe : MonoBehaviour
     [SerializeField]private BotonesUsarYVender _botonVender;
     private ItemsInventario _itemActual;
 
-
-
+    [Header("Panel Tienda")]
+    [SerializeField]private Button _botonAccesoTienda;
+    [SerializeField]private Transform _panelPrincipalTienda;
+    [SerializeField]private Transform _panelTienda;
+    [SerializeField]private BotonItemTienda _prefabBotonItemTienda;
     #endregion
 
     #region Métodos Básicos:
     private void Awake()
     {
         _arrayBotonesInventario = new BotonItemInventario[12];
+        _botonMezclar = _mezclamosIngredientes.GetComponent<Button>();
         _mezclamosIngredientes.AlMezclar += () => AlPulsarbotonMezcla?.Invoke(_ingredienteMezcla[0], _ingredienteMezcla[1], _mezclamosIngredientes, _arrayBotonesInventario);
         _botonUsar.AlpulsarBoton += () => AlPulsarBotonUsar?.Invoke(_itemActual, _descripcionItems, _arrayBotonesInventario);
         _botonVender.AlpulsarBoton += () => AlPulsarBotonVender?.Invoke(_itemActual, _descripcionItems, _arrayBotonesInventario);
+        _botonAccesoTienda.onClick.AddListener(() => CambioInventario_Tienda(_botonAccesoTienda));
+        _botonAccesoInventario.onClick.AddListener(() => CambioInventario_Tienda(_botonAccesoInventario));
     }
     #endregion
+
+    #region Métodos Privados:
+    private void CambioInventario_Tienda(Button botonPulsado)
+    {
+        if (botonPulsado == _botonAccesoTienda)
+        {
+            if (!_panelPrincipalTienda.gameObject.activeSelf)
+            {
+                _panelPrincipalTienda.gameObject.SetActive(true);
+                _botonMezclar.interactable = false;
+                _panelPrincipalInventario.gameObject.SetActive(false);
+
+            }
+            else return;
+        }
+        else if (botonPulsado == _botonAccesoInventario)
+        {
+            if(!_panelPrincipalInventario.gameObject.activeSelf)
+            {
+                _panelPrincipalInventario.gameObject.SetActive(true);
+                _botonMezclar.interactable = true;
+                _panelPrincipalTienda.gameObject.SetActive(false);
+            }
+            else return;
+        }
+    }
 
     #region Métodos Públicos:
     public void BotonesIngredientes(ItemLuces[] arrayLuces)
@@ -64,6 +99,15 @@ public class UIControlerOrbe : MonoBehaviour
             
         }
     }
+
+    public void BotonesTienda(ItemLuces[] arrayLuces)
+    {
+        for(int i = 0;i < arrayLuces.Length;i++)
+        {
+            BotonItemTienda botonTienda = Instantiate(_prefabBotonItemTienda, _panelTienda);
+        }
+    }
+    #endregion
 
     public void CreandoBotonesInventario(ItemsInventario itemAdquirido)
     {

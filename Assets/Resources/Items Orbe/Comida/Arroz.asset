@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Arroz
   m_EditorClassIdentifier: Assembly-CSharp::ItemsOrbeDeseos.ItemsComida
   <Nombre>k__BackingField: Arroz
-  <Descripcion>k__BackingField: 'Un plato de arroz blanco. Si lo comes  '
+  <Descripcion>k__BackingField: Un plato de arroz blanco. Si lo comes
   <Cantidad>k__BackingField: 0
   <Icono>k__BackingField: {fileID: 263473226, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Media

@@ -16,12 +16,15 @@ namespace ItemsOrbeDeseos
 
         #region Campos:
         private bool _dañaOCura;
+        private string _descripcionAAñadir;
         #endregion
 
         #region Atributos Privados:
         private void Awake()
         {
-            Descripcion = Nombre + ": Esta arma puede darte " + Energia + " puntos de Energia o herirte con " + Daño + " puntos de daño. \nPuedes venderla por " + Precio + " monedas.";
+            _descripcionAAñadir = Nombre + ": Esta arma puede darte " + Energia + " puntos de Energia o herirte con " + Daño + " puntos de daño. \nPuedes venderla por " + Precio + " monedas.";
+            ActualizarDescripcion(_descripcionAAñadir);
+
         }
         #endregion
 
@@ -41,7 +44,7 @@ namespace ItemsOrbeDeseos
             else if(_dañaOCura == false) //Daña
             {
                 AlUsarElItem?.Invoke(-Daño);
-                DescripcionUso.text = "¡Recibiste " + Energia + " puntos de daño!.";
+                DescripcionUso.text = "¡Recibiste " + Daño + " puntos de daño!.";
             }
         }
         #endregion

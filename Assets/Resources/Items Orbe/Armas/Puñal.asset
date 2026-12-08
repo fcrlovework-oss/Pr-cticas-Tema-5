@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: "Pu\xF1al"
   m_EditorClassIdentifier: Assembly-CSharp::ItemsOrbeDeseos.ItemsArmas
   <Nombre>k__BackingField: "Pu\xF1al"
-  <Descripcion>k__BackingField: Al usarlo, puede darte o quitarte energia.
+  <Descripcion>k__BackingField: 
   <Cantidad>k__BackingField: 0
   <Icono>k__BackingField: {fileID: 2122660246, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Baja
   <Precio>k__BackingField: 20
-  <Combinable>k__BackingField: 0
   <ItemEspecial>k__BackingField: 0
+  <Combinable>k__BackingField: 0
   <ObjetoCombible>k__BackingField: {fileID: 0}
   <ObjetoResultante>k__BackingField: {fileID: 0}
   <Energia>k__BackingField: 25

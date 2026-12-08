@@ -22,3 +22,8 @@ MonoBehaviour:
   <Combinable>k__BackingField: 1
   <ObjetoCombible>k__BackingField: {fileID: 11400000, guid: 89ee270fb7842c54192eaed59d6eb425, type: 2}
   <ObjetoResultante>k__BackingField: {fileID: 0}
+  <Usable>k__BackingField: 0
+  "<HaceDa\xF1o>k__BackingField": 0
+  <DaVida>k__BackingField: 0
+  <Energia>k__BackingField: 0
+  "<Da\xF1o>k__BackingField": 0

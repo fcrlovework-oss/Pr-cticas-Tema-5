@@ -10,6 +10,8 @@ public class UIControlerOrbe : MonoBehaviour
     #region Propiedades:
     public event Action <ItemLuces, BotonIngrediente, BotonIngredientesMezcla[]> AñadesIngredienteALaOrbe;
     public event Action <BotonIngredientesMezcla, BotonIngredientesMezcla, BotonMezclar, BotonItemInventario[]> AlPulsarbotonMezcla;
+    public event Action<ItemsInventario, TextMeshProUGUI, BotonItemInventario[]> AlPulsarBotonUsar;
+    public event Action<ItemsInventario, TextMeshProUGUI, BotonItemInventario[]> AlPulsarBotonVender;
     //public event Action  AlPulsarbotonInventario;
 
     #endregion
@@ -34,6 +36,7 @@ public class UIControlerOrbe : MonoBehaviour
     [SerializeField]private TextMeshProUGUI _descripcionItems;
     [SerializeField]private BotonesUsarYVender _botonUsar;
     [SerializeField]private BotonesUsarYVender _botonVender;
+    private ItemsInventario _itemActual;
 
 
 
@@ -44,6 +47,8 @@ public class UIControlerOrbe : MonoBehaviour
     {
         _arrayBotonesInventario = new BotonItemInventario[12];
         _mezclamosIngredientes.AlMezclar += () => AlPulsarbotonMezcla?.Invoke(_ingredienteMezcla[0], _ingredienteMezcla[1], _mezclamosIngredientes, _arrayBotonesInventario);
+        _botonUsar.AlpulsarBoton += () => AlPulsarBotonUsar?.Invoke(_itemActual, _descripcionItems, _arrayBotonesInventario);
+        _botonVender.AlpulsarBoton += () => AlPulsarBotonVender?.Invoke(_itemActual, _descripcionItems, _arrayBotonesInventario);
     }
     #endregion
 
@@ -69,7 +74,11 @@ public class UIControlerOrbe : MonoBehaviour
                 BotonItemInventario nuevoBotonItem = Instantiate(_prefabBotonInventario, _panelInventario);
                 _arrayBotonesInventario[i] = nuevoBotonItem;
                 nuevoBotonItem.ItemInventario = itemAdquirido;
-                nuevoBotonItem.AlPulsarItemInventario += (item) => _descripcionItems.text = item.Descripcion;
+                nuevoBotonItem.AlPulsarItemInventario += (item) =>
+                {
+                    _descripcionItems.text = item.Descripcion;
+                    _itemActual = item;
+                };
                 break;
             }
             
@@ -80,6 +89,11 @@ public class UIControlerOrbe : MonoBehaviour
     {
         _energiaJugador.text = Energia.ToString();
         _monedasJugador.text = Monedas.ToString();
+    }
+
+    public void LimpiarItemSeleccionado()
+    {
+        _itemActual = null;
     }
     #endregion
 }

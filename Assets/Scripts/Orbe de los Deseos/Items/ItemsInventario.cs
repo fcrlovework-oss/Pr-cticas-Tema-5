@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -14,8 +15,11 @@ namespace ItemsOrbeDeseos
         [field: SerializeField] public ItemsInventario ObjetoCombible { get; set; }
         [field: SerializeField] public ItemsInventario ObjetoResultante { get; set; }
 
+        public event Action <ItemsInventario, BotonItemInventario[], ItemsInventario, ItemsInventario> AlCombinarItems;
+        #endregion
 
-
+        #region Campos:
+        private bool _tienesItemParaCombinar;
         #endregion
 
         #region Atributos Privados:
@@ -27,26 +31,28 @@ namespace ItemsOrbeDeseos
         #endregion
 
         #region Métodos Públicos:
-        public void Vender(int precio, TextMeshProUGUI DescripcionVenta, ItemsOrbe nombreItem)
+        public void Vender(TextMeshProUGUI textoVenta)
         {
-            if(_confirmacionVenta == false)
-            {
-                DescripcionVenta.text = ("Puedes vender el objeto \"" + nombreItem.Nombre + "\" por " + precio + " monedas. si te interesa pulsa de nuevo \"Vender\"");
-                _confirmacionVenta = true;
-            }
-            else
-            {
-                DescripcionVenta.text = ("Vendiste el objeto \"" + nombreItem.Nombre + "\", ¡has ganado " + precio + " monedas!");
-
-            }
+            textoVenta.text = "¡Ganaste " + Precio + " monedas!";
         }
 
         
-        public void Combinar()
+        public void Combinar(BotonItemInventario[] itemsInventario, ItemsInventario ItemActual, TextMeshProUGUI descripcionTexto)
         {
-            if (Combinable)
+            if (ObjetoCombible != null && ObjetoResultante != null)
             {
+                for (int i = 0; i < itemsInventario.Length; i++)
+                {
+                    if (itemsInventario[i].ItemInventario == ObjetoCombible) _tienesItemParaCombinar = true;
+                }
 
+                if (_tienesItemParaCombinar)
+                {
+                    descripcionTexto.text = "Has conseguido un item " + ObjetoResultante.Nombre + " combinando " + Nombre + " con " + ObjetoCombible.Nombre + "!";
+                    AlCombinarItems?.Invoke(ObjetoResultante, itemsInventario, ItemActual, ObjetoResultante);
+
+                }
+                else descripcionTexto.text = "No tienes el Item combinable...";
             }
         }
 

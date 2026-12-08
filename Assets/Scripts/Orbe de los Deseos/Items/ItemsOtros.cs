@@ -1,4 +1,6 @@
 using ItemsOrbeDeseos;
+using System;
+using TMPro;
 using UnityEngine;
 
 public class ItemsOtros : ItemsInventario, IUsarItemOrbe
@@ -9,6 +11,8 @@ public class ItemsOtros : ItemsInventario, IUsarItemOrbe
     public bool DaVida { get; set; }
     public int Energia { get; set; }
     public int Daño { get; set; }
+
+    public event Action<int> AlUsarElItem;
     #endregion
 
     #region Atributos Privados:
@@ -16,16 +20,20 @@ public class ItemsOtros : ItemsInventario, IUsarItemOrbe
     #endregion
 
     #region Métodos Básicos:
-
+    private void Awake()
+    {
+        Descripcion += "\nPuedes venderlo por " + Precio + " monedas.";
+    }
     #endregion
 
     #region Métodos Públicos:
-    public void Usar()
+    public void Usar(TextMeshProUGUI DescripcionUso)
     {
-        if(Usable)
+        if (Usable)
         {
 
         }
+        else DescripcionUso.text = "No puedes usar este item.";
     }
     #endregion
 }

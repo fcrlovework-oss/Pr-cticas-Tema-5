@@ -18,7 +18,7 @@ MonoBehaviour:
   <Icono>k__BackingField: {fileID: 1464890747, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Baja
   <Precio>k__BackingField: 10
-  <Combinable>k__BackingField: 1
   <ItemEspecial>k__BackingField: 0
+  <Combinable>k__BackingField: 1
   <ObjetoCombible>k__BackingField: {fileID: 11400000, guid: 4ee0a41847594c54e8cea10dccd85020, type: 2}
   <ObjetoResultante>k__BackingField: {fileID: 11400000, guid: 0e3fd37d44f5c9a40bcc81a89b84a8d7, type: 2}

@@ -1,6 +1,7 @@
 using ItemsOrbeDeseos;
 using System;
 using System.Runtime.CompilerServices;
+using TMPro;
 using UnityEngine;
 
 public class EventSystemOrbe : MonoBehaviour
@@ -31,26 +32,36 @@ public class EventSystemOrbe : MonoBehaviour
         _copiandoItems.CopiandoItemsInventario(_copiandoItems.ItemsTotalesPartida);
         _sistemaDeMezcla.TomamosItemsTotales(_copiandoItems.ItemsTotalesPartida);
         _jugador.GestionandoEnergia(100);
-        _uiOrbe.ActualizandoEnergiaYMonedasJugador(_jugador.EnergiaJugador, _jugador.Monedas);
+        ActualizacionMonedasYEnergia();
     }
     private void SubscripcionesAEventos()
 	{
-		_uiOrbe.AñadesIngredienteALaOrbe += (luz, botonLuz, arrayBotones) => AñadesIngredienteOrbe(luz, botonLuz, arrayBotones);
+		//1. Añadir y quitar ingrdientes Orbe:
+        _uiOrbe.AñadesIngredienteALaOrbe += (luz, botonLuz, arrayBotones) => AñadesIngredienteOrbe(luz, botonLuz, arrayBotones);
         _mezclaIngredientes.DevuelvesIngredienteMezcla += (ItemMezcla, botonIngredienteItem) => DevuelvoIngredienteMezcla(ItemMezcla, botonIngredienteItem);
+
+        //2. Al mezclar ingredientes y crear nuevos items:
         _uiOrbe.AlPulsarbotonMezcla += (botonIngrediente1, botonIngrediente2, botonMezcla, arrayInventario) => MezclamosIngredientes(botonIngrediente1, botonIngrediente2, botonMezcla, arrayInventario);
         _sistemaDeMezcla.ItemGenerado += (item) => AlGenerarItem(item);
+
+        //3. Al Usar, vender y destruir items inventario:
+        _uiOrbe.AlPulsarBotonUsar += (item, descripcionItemsText, arraybotonesItems) => AlUsarItem(item, descripcionItemsText, arraybotonesItems);
+        _uiOrbe.AlPulsarBotonVender += (item, descripcionItemsText, arraybotonesItems) => AlVenderItem(item, descripcionItemsText, arraybotonesItems);
     }
 
+    #region 1. Añadir y quitar ingrdientes Orbe:
     private void AñadesIngredienteOrbe(ItemLuces luz, BotonIngrediente botonLuz, BotonIngredientesMezcla[]arrayBotones )
 	{
         _mezclaIngredientes.AñadoIngredienteALaOrbe(luz, botonLuz, arrayBotones);
     }
-
+    
     private void DevuelvoIngredienteMezcla(BotonIngredientesMezcla ItemMezcla, BotonIngrediente botonIngredienteItem)
     {
         _mezclaIngredientes.DevuelvoIngrediente(ItemMezcla, botonIngredienteItem);
     }
+    #endregion
 
+    #region 2. Al mezclar ingredientes y crear nuevos items:
     private void MezclamosIngredientes(BotonIngredientesMezcla botonIngrediente1, BotonIngredientesMezcla botonIngrediente2, BotonMezclar botonMezcla, BotonItemInventario[] arrayInventario)
     {
         if(_jugador.EnergiaJugador >= 10)
@@ -75,16 +86,78 @@ public class EventSystemOrbe : MonoBehaviour
 
         } else Debug.Log("No tienes energía suficiente");
     }
+    private void AlGenerarItem(ItemsInventario itemGenerado)
+    {
+        _uiOrbe.CreandoBotonesInventario(itemGenerado);
+    }
 
     private void ComprobarInventario(BotonItemInventario[] arrayAComprobar)
     {
         _inventarioCompleto = Array.TrueForAll(arrayAComprobar, boton => boton != null);
     }
 
-    private void AlGenerarItem(ItemsInventario itemGenerado)
-    {
-        _uiOrbe.CreandoBotonesInventario(itemGenerado);
+    #endregion
+
+    #region 3. Al Usar, vender y destruir items inventario:
+    private void AlUsarItem(ItemsInventario item, TextMeshProUGUI descripcionItemText, BotonItemInventario[] arrayBotonesItems)
+    {            
+        if (item is IUsarItemOrbe itemUsable)
+        {
+            itemUsable.AlUsarElItem += (energia) => _jugador.GestionandoEnergia(energia);
+            if (item.Combinable == true && item is ICombinarItemOrbe itemCombinable)
+            {
+                itemCombinable.Combinar(arrayBotonesItems, item, descripcionItemText);
+                item.AlCombinarItems += (itemResultante, arrayBotones, itemActual, itemCombinado) =>
+                {
+                    AlGenerarItem(itemResultante);
+                    DestruirItem(arrayBotones, itemActual);
+                    DestruirItem(arrayBotones, itemCombinado);
+                };
+            }
+            else
+            {
+                itemUsable.Usar(descripcionItemText);
+                ActualizacionMonedasYEnergia();
+                DestruirItem(arrayBotonesItems, item);
+                _uiOrbe.LimpiarItemSeleccionado();
+            }
+        }
     }
+    private void AlVenderItem(ItemsInventario item, TextMeshProUGUI descripcionItemText, BotonItemInventario[] arrayBotonesItems)
+    {
+        if(item != null)
+        {
+            if (item is IVenderItemOrbe itemVendible)
+            {
+                itemVendible.Vender(descripcionItemText);
+                _jugador.GestionandoMonedas(item.Precio);
+                ActualizacionMonedasYEnergia();
+                DestruirItem(arrayBotonesItems, item);
+                _uiOrbe.LimpiarItemSeleccionado();
+            }
+
+        } else return;
+    }
+
+    private void DestruirItem(BotonItemInventario[] arrayBotonesItems, ItemsInventario itemAEliminar)
+    {
+        for(int i = 0; i < arrayBotonesItems.Length; i++)
+        {
+            if (arrayBotonesItems[i] !=null && arrayBotonesItems[i].ItemInventario == itemAEliminar)
+            {
+                Destroy(arrayBotonesItems[i].gameObject);
+                arrayBotonesItems[i] = null;
+                break;
+            }
+        }
+    }
+
+    private void ActualizacionMonedasYEnergia()
+    {
+        _uiOrbe.ActualizandoEnergiaYMonedasJugador(_jugador.EnergiaJugador, _jugador.Monedas);
+
+    }
+    #endregion
 
     #endregion
 }

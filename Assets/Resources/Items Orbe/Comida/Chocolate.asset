@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Chocolate
   m_EditorClassIdentifier: Assembly-CSharp::ItemsOrbeDeseos.ItemsComida
   <Nombre>k__BackingField: Chocolate
-  <Descripcion>k__BackingField: Rico choclate. Al comerlo obtienes 30 puntos de energia.
+  <Descripcion>k__BackingField: 'Rica tableta de choclate. Al comerlo  '
   <Cantidad>k__BackingField: 0
   <Icono>k__BackingField: {fileID: -1974805521, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Media

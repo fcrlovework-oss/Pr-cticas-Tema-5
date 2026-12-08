@@ -7,8 +7,6 @@ using UnityEngine.UI;
 public class BotonesUsarYVender : MonoBehaviour
 {
     #region Propiedades:
-	public ItemsInventario ItemSeleccionado { get; set;}
-
 	public event Action AlpulsarBoton;
 	#endregion
 

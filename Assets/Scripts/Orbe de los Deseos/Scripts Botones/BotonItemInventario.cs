@@ -39,7 +39,8 @@ public class BotonItemInventario : MonoBehaviour
     }
     #endregion
 
-    #region Métodos Personalizados:
+    #region Métodos Personalizados Privado:
+  
     
     #endregion
 }

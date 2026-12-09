@@ -17,5 +17,5 @@ MonoBehaviour:
   <Cantidad>k__BackingField: 5
   <Icono>k__BackingField: {fileID: -1075252683, guid: a02351f493ba6c84598444bf65a17db4, type: 3}
   <Dificultad>k__BackingField: Baja
-  <PrecioDeCompra>k__BackingField: 5
+  <PrecioDeCompra>k__BackingField: 15
   <IconoMezcla>k__BackingField: {fileID: 1552481101, guid: a02351f493ba6c84598444bf65a17db4, type: 3}

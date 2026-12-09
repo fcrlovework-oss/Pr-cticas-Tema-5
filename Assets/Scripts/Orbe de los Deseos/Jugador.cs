@@ -43,11 +43,11 @@ public class Jugador : MonoBehaviour
     #region Métodos Personalizados:
     public void GestionandoEnergia(int energia)
     {
-        _energiaJugador += energia; 
+        EnergiaJugador += energia; 
     }
     public void GestionandoMonedas(int monedas)
     {
-        _monedasJugador += monedas; 
+        Monedas += monedas; 
     }
     #endregion
 }

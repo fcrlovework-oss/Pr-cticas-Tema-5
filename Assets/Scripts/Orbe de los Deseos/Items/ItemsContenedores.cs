@@ -51,7 +51,7 @@ public class ItemsContenedores : ItemsInventario, IUsarItemContenedor
             }
             if (_espaciosLibresInventario >= NumeroObjetosObtenibles - 1) //ponemos -1 para contar el espacio del propio Item ya que desaparecerá.
             {
-                //Creamos una lista con las posibilidades de items objtenibles:
+                //Creamos una lista con las posibilidades de items obtenibles:
                 for (int i = 0; i < ItemsTotalesPartida.Length; i++)
                 {
                     if (ItemsTotalesPartida[i].Dificultad == Dificultad)

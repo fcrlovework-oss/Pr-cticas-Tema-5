@@ -14,6 +14,7 @@ public class EventSystemOrbe : MonoBehaviour
     [SerializeField] private Jugador _jugador;
 
     private bool _inventarioCompleto;
+    private bool _tiendaCreada;
     #endregion
 
     #region Métodos Básicos:
@@ -47,6 +48,9 @@ public class EventSystemOrbe : MonoBehaviour
         //3. Al Usar, vender y destruir items inventario:
         _uiOrbe.AlPulsarBotonUsar += (item, descripcionItemsText, arraybotonesItems) => AlUsarItem(item, descripcionItemsText, arraybotonesItems);
         _uiOrbe.AlPulsarBotonVender += (item, descripcionItemsText, arraybotonesItems) => AlVenderItem(item, descripcionItemsText, arraybotonesItems);
+
+        //4. Al acceder a la tienda:
+        _uiOrbe.AlAccederALaTienda += (textoItemTienda) => AccedemosALaTienda(textoItemTienda);
     }
 
     #region 1. Añadir y quitar ingrdientes Orbe:
@@ -129,8 +133,12 @@ public class EventSystemOrbe : MonoBehaviour
                 //Si no es combinable
                 itemUsable.AlUsarElItem += (energia) =>
                 {
+                    Debug.Log(energia + "primero");
                     _jugador.GestionandoEnergia(energia);
                     ActualizacionMonedasYEnergia();
+                    Debug.Log(energia + "segundo");
+                    energia = 0;
+                    Debug.Log(energia + "tercero");
                     DestruirItem(arrayBotonesItems, item);
                     _uiOrbe.LimpiarItemSeleccionado();
                 };
@@ -186,5 +194,16 @@ public class EventSystemOrbe : MonoBehaviour
     }
     #endregion
 
+    #region //4. Al acceder a la tienda:
+    private void AccedemosALaTienda(TextMeshProUGUI textoItemTienda)
+    {
+        if(!_tiendaCreada)
+        {
+            _uiOrbe.BotonesTienda(_copiandoItems._lucesPartida, textoItemTienda);
+            _tiendaCreada = true;
+        }
+    }
+
+    #endregion
     #endregion
 }

@@ -12,6 +12,7 @@ public class UIControlerOrbe : MonoBehaviour
     public event Action <BotonIngredientesMezcla, BotonIngredientesMezcla, BotonMezclar, BotonItemInventario[]> AlPulsarbotonMezcla;
     public event Action<ItemsInventario, TextMeshProUGUI, BotonItemInventario[]> AlPulsarBotonUsar;
     public event Action<ItemsInventario, TextMeshProUGUI, BotonItemInventario[]> AlPulsarBotonVender;
+    public event Action <TextMeshProUGUI> AlAccederALaTienda;
     //public event Action  AlPulsarbotonInventario;
 
     #endregion
@@ -46,6 +47,8 @@ public class UIControlerOrbe : MonoBehaviour
     [SerializeField]private Transform _panelPrincipalTienda;
     [SerializeField]private Transform _panelTienda;
     [SerializeField]private BotonItemTienda _prefabBotonItemTienda;
+    [SerializeField]private TextMeshProUGUI _descripcionItemsTienda;
+
     #endregion
 
     #region Métodos Básicos:
@@ -69,6 +72,7 @@ public class UIControlerOrbe : MonoBehaviour
             if (!_panelPrincipalTienda.gameObject.activeSelf)
             {
                 _panelPrincipalTienda.gameObject.SetActive(true);
+                AlAccederALaTienda?.Invoke(_descripcionItemsTienda);
                 _botonMezclar.interactable = false;
                 _panelPrincipalInventario.gameObject.SetActive(false);
 
@@ -86,6 +90,8 @@ public class UIControlerOrbe : MonoBehaviour
             else return;
         }
     }
+    
+    #endregion
 
     #region Métodos Públicos:
     public void BotonesIngredientes(ItemLuces[] arrayLuces)
@@ -99,15 +105,15 @@ public class UIControlerOrbe : MonoBehaviour
             
         }
     }
-
-    public void BotonesTienda(ItemLuces[] arrayLuces)
+    public void BotonesTienda(ItemLuces[] arrayLuces, TextMeshProUGUI descripcionItemTienda)
     {
-        for(int i = 0;i < arrayLuces.Length;i++)
+        for (int i = 0; i < arrayLuces.Length; i++)
         {
             BotonItemTienda botonTienda = Instantiate(_prefabBotonItemTienda, _panelTienda);
+            botonTienda.LuzCompra = arrayLuces[i];
+            botonTienda.AlPulsarItemTienda += () => botonTienda.AñadirDescripcion(descripcionItemTienda);
         }
     }
-    #endregion
 
     public void CreandoBotonesInventario(ItemsInventario itemAdquirido)
     {

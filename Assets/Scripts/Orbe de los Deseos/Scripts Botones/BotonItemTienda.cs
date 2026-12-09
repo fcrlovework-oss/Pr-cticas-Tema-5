@@ -44,6 +44,9 @@ public class BotonItemTienda : MonoBehaviour
     #endregion
 
     #region Métodos Personalizados:
-
+    public void AñadirDescripcion(TextMeshProUGUI textoItem)
+    {
+        textoItem.text = "La " + _luzCompra.Nombre + " cuesta " + _luzCompra.PrecioDeCompra + "$, obtendrás items de dificulad \"" + _luzCompra.Dificultad + "\" si la mezclas.";
+    }
     #endregion
 }

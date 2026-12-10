@@ -1807,6 +1807,7 @@ GameObject:
   m_Component:
   - component: {fileID: 701024984}
   - component: {fileID: 701024987}
+  - component: {fileID: 701024988}
   - component: {fileID: 701024986}
   - component: {fileID: 701024985}
   m_Layer: 5
@@ -1917,6 +1918,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 701024983}
   m_CullTransparentMesh: 1
+--- !u!114 &701024988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 701024983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bac6099cbcaacbb4f9b003dd315f2669, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonCompra
 --- !u!1 &804959373
 GameObject:
   m_ObjectHideFlags: 0
@@ -2853,6 +2866,7 @@ MonoBehaviour:
   _panelTienda: {fileID: 859143632}
   _prefabBotonItemTienda: {fileID: 4673790365318158543, guid: fd286dd1d014edb48b0df4aa95bd04ad, type: 3}
   _descripcionItemsTienda: {fileID: 575512406}
+  _botonDeCompra: {fileID: 701024988}
 --- !u!4 &1407127266
 Transform:
   m_ObjectHideFlags: 0

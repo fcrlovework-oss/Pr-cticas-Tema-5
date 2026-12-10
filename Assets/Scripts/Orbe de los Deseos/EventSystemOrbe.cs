@@ -47,11 +47,14 @@ public class EventSystemOrbe : MonoBehaviour
 
         //3. Al Usar, vender y destruir items inventario:
         _uiOrbe.AlPulsarBotonUsar += (item, descripcionItemsText, arraybotonesItems) => AlUsarItem(item, descripcionItemsText, arraybotonesItems);
+            
+        
         _uiOrbe.AlPulsarBotonVender += (item, descripcionItemsText, arraybotonesItems) => AlVenderItem(item, descripcionItemsText, arraybotonesItems);
-        SuscribiendomeALosEventosItems();
+        SuscribiendomeALosEventosItems(_uiOrbe.ArrayBotonesInventario);
 
-        //4. Al acceder a la tienda:
+        //4. Configuraciones de la tienda:
         _uiOrbe.AlAccederALaTienda += (textoItemTienda) => AccedemosALaTienda(textoItemTienda);
+        _uiOrbe.ComprandoLuz += (luz, textoTienda, arrayLuces) => ComprandoItem(luz, textoTienda, arrayLuces);
 
     }
 
@@ -113,7 +116,7 @@ public class EventSystemOrbe : MonoBehaviour
     #endregion
 
     #region 3. Al Usar, vender y destruir items inventario:
-    private void SuscribiendomeALosEventosItems()
+    private void SuscribiendomeALosEventosItems(BotonItemInventario[] arrayBotonesItems)
     {
         for(int i = 0; i< _copiandoItems.ItemsTotalesPartida.Length; i++)
         {
@@ -121,24 +124,38 @@ public class EventSystemOrbe : MonoBehaviour
             if (item.Combinable == true && item is ICombinarItemOrbe)
             {
                 //si es combinable
-                item.AlCombinarItems += (itemResultante, itemCombinado) => AlCombinarItems(itemResultante);
-                DestruirItem(arrayBotonesItems, item);
-                DestruirItem(arrayBotonesItems, item.ObjetoCombible);
-                _uiOrbe.LimpiarItemSeleccionado();
+                item.AlCombinarItems += (itemResultante, itemCombinado) =>
+                {
+                    AlCombinarItems(itemResultante);
+                    DestruirItem(arrayBotonesItems, item);
+                    DestruirItem(arrayBotonesItems, item.ObjetoCombible);
+                    _uiOrbe.LimpiarItemSeleccionado();
+                    Debug.Log("Llega al final combinable");
+                };
             }
             else if (item is IUsarItemOrbe ItemUsable)
             {
                 //Si es tipo comida, otro especial o arma.
-                ItemUsable.AlUsarElItem += (energia) => UsarItemUsable(energia);
-                DestruirItem(arrayBotonesItems, item);
-                _uiOrbe.LimpiarItemSeleccionado();
+                ItemUsable.AlUsarElItem += (energia) => 
+                {
+                    UsarItemUsable(energia);
+                    DestruirItem(arrayBotonesItems, item);
+                    _uiOrbe.LimpiarItemSeleccionado();
+                    Debug.Log("Llega al final usable");
+                };
             }
+                
             else if (item is IUsarItemContenedor itemContenedor)
             {
                 //Si es tipo contenedor
-                itemContenedor.AlAbrirContenedor += (arrayItemsObtenidos) => alGenerarArraydeItems(arrayItemsObtenidos);
-                DestruirItem(arrayBotonesItems, item);
-                _uiOrbe.LimpiarItemSeleccionado();
+                itemContenedor.AlAbrirContenedor += (arrayItemsObtenidos) => 
+                {
+                    alGenerarArraydeItems(arrayItemsObtenidos);
+                    DestruirItem(arrayBotonesItems, item);
+                    _uiOrbe.LimpiarItemSeleccionado();
+                    Debug.Log("Llega al final contenedor");
+                };
+       
             }        
         }
     }
@@ -195,7 +212,7 @@ public class EventSystemOrbe : MonoBehaviour
     {
         for(int i = 0; i < arrayBotonesItems.Length; i++)
         {
-            if (arrayBotonesItems[i] !=null && arrayBotonesItems[i].ItemInventario == itemAEliminar)
+            if (arrayBotonesItems[i] !=null && arrayBotonesItems[i].ItemInventario.Nombre == itemAEliminar.Nombre)
             {
                 Destroy(arrayBotonesItems[i].gameObject);
                 arrayBotonesItems[i] = null;
@@ -211,7 +228,7 @@ public class EventSystemOrbe : MonoBehaviour
     }
     #endregion
 
-    #region //4. Al acceder a la tienda:
+    #region 4. Configuraciones de la tienda:
     private void AccedemosALaTienda(TextMeshProUGUI textoItemTienda)
     {
         if(!_tiendaCreada)
@@ -219,6 +236,19 @@ public class EventSystemOrbe : MonoBehaviour
             _uiOrbe.BotonesTienda(_copiandoItems._lucesPartida, textoItemTienda);
             _tiendaCreada = true;
         }
+    }
+
+    private void ComprandoItem(ItemLuces luz, TextMeshProUGUI textoTienda, BotonIngrediente[] lucesIngredientes)
+    {
+        _jugador.GestionandoMonedas(-luz.PrecioDeCompra);
+        textoTienda.text = "Compraste una " + luz.Nombre + " por " + luz.PrecioDeCompra + " monedas.";
+        ActualizacionMonedasYEnergia();
+
+        for(int i = 0; i< lucesIngredientes.Length; i++)
+        {
+            if (lucesIngredientes[i].ItemLuz.Nombre == luz.Nombre) lucesIngredientes[i].ItemLuz.Cantidad += 1;
+        }
+
     }
 
     #endregion

@@ -23,7 +23,7 @@ public class BotonItemTienda : MonoBehaviour
         }
 	}
 
-    public event Action AlPulsarItemTienda;
+    public event Action <ItemLuces> AlPulsarItemTienda;
 	#endregion
 
 	#region Atributos Privados:
@@ -39,7 +39,7 @@ public class BotonItemTienda : MonoBehaviour
         TextoItemTienda = GetComponentInChildren<TextMeshProUGUI>();
         iconoLuz = transform.Find("Icono Item Tienda").GetComponentInChildren<Image>();
         _botonItemTienda = GetComponent<Button>();
-        _botonItemTienda.onClick.AddListener(() => AlPulsarItemTienda?.Invoke());
+        _botonItemTienda.onClick.AddListener(() => AlPulsarItemTienda?.Invoke(LuzCompra));
     }
     #endregion
 

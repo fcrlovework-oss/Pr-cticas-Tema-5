@@ -8,11 +8,20 @@ using UnityEngine.UI;
 public class UIControlerOrbe : MonoBehaviour
 {
     #region Propiedades:
+    public BotonItemInventario[] ArrayBotonesInventario
+    {
+        get
+        {
+            return _arrayBotonesInventario;
+        }   
+    }
+
     public event Action <ItemLuces, BotonIngrediente, BotonIngredientesMezcla[]> AñadesIngredienteALaOrbe;
     public event Action <BotonIngredientesMezcla, BotonIngredientesMezcla, BotonMezclar, BotonItemInventario[]> AlPulsarbotonMezcla;
     public event Action<ItemsInventario, TextMeshProUGUI, BotonItemInventario[]> AlPulsarBotonUsar;
     public event Action<ItemsInventario, TextMeshProUGUI, BotonItemInventario[]> AlPulsarBotonVender;
     public event Action <TextMeshProUGUI> AlAccederALaTienda;
+    public event Action <ItemLuces, TextMeshProUGUI, BotonIngrediente[]> ComprandoLuz;
     //public event Action  AlPulsarbotonInventario;
 
     #endregion
@@ -25,6 +34,7 @@ public class UIControlerOrbe : MonoBehaviour
     [Header("Panel Ingredientes")]
     [SerializeField]private BotonIngrediente _prefabBotonIngrediente;
     [SerializeField]private Transform _panelIngredientes;
+    private BotonIngrediente[] _lucesIgredientes = new BotonIngrediente[5];
 
     [Header("Panel Orbe")]
     [SerializeField]private BotonIngredientesMezcla [] _ingredienteMezcla = new BotonIngredientesMezcla[2];
@@ -48,6 +58,7 @@ public class UIControlerOrbe : MonoBehaviour
     [SerializeField]private Transform _panelTienda;
     [SerializeField]private BotonItemTienda _prefabBotonItemTienda;
     [SerializeField]private TextMeshProUGUI _descripcionItemsTienda;
+    [SerializeField]private BotonCompra _botonDeCompra;
 
     #endregion
 
@@ -61,6 +72,7 @@ public class UIControlerOrbe : MonoBehaviour
         _botonVender.AlpulsarBoton += () => AlPulsarBotonVender?.Invoke(_itemActual, _descripcionItems, _arrayBotonesInventario);
         _botonAccesoTienda.onClick.AddListener(() => CambioInventario_Tienda(_botonAccesoTienda));
         _botonAccesoInventario.onClick.AddListener(() => CambioInventario_Tienda(_botonAccesoInventario));
+        _botonDeCompra.AlRealizarCompra += (luzseleccionada) => ComprandoLuz(luzseleccionada, _descripcionItemsTienda, _lucesIgredientes);
     }
     #endregion
 
@@ -98,11 +110,18 @@ public class UIControlerOrbe : MonoBehaviour
     {
         for (int i = 0; i < arrayLuces.Length; i++)
         {
-            BotonIngrediente botonIngrediente = Instantiate(_prefabBotonIngrediente, _panelIngredientes);
-            botonIngrediente.ItemLuz = arrayLuces[i];
-            botonIngrediente.ItemLuz.Cantidad = 5;
-            botonIngrediente.AlpulsarIngrediente += (luz, botonLuz) => AñadesIngredienteALaOrbe?.Invoke(luz, botonLuz, _ingredienteMezcla);
-            
+            for (int j = 0; j < _lucesIgredientes.Length; j++)
+            {
+                if (_lucesIgredientes[i] == null)
+                {
+                    BotonIngrediente botonIngrediente = Instantiate(_prefabBotonIngrediente, _panelIngredientes);
+                    _lucesIgredientes[i] = botonIngrediente;
+                    botonIngrediente.ItemLuz = arrayLuces[i];
+                    botonIngrediente.ItemLuz.Cantidad = 5;
+                    botonIngrediente.AlpulsarIngrediente += (luz, botonLuz) => AñadesIngredienteALaOrbe?.Invoke(luz, botonLuz, _ingredienteMezcla);
+
+                }
+            }
         }
     }
     public void BotonesTienda(ItemLuces[] arrayLuces, TextMeshProUGUI descripcionItemTienda)
@@ -111,9 +130,16 @@ public class UIControlerOrbe : MonoBehaviour
         {
             BotonItemTienda botonTienda = Instantiate(_prefabBotonItemTienda, _panelTienda);
             botonTienda.LuzCompra = arrayLuces[i];
-            botonTienda.AlPulsarItemTienda += () => botonTienda.AñadirDescripcion(descripcionItemTienda);
+            botonTienda.AlPulsarItemTienda += (luzSeleccionada) =>
+            { 
+                botonTienda.AñadirDescripcion(descripcionItemTienda);
+                _botonDeCompra.LuzCompra = luzSeleccionada;
+
+            };
         }
     }
+
+
 
     public void CreandoBotonesInventario(ItemsInventario itemAdquirido)
     {

@@ -18,20 +18,22 @@ public class BotonCompra : MonoBehaviour
         }
     }
 
-	public event Action <ItemLuces> AlRealizarCompra;
+	public event Action <BotonCompra> AlRealizarCompra;
     #endregion
 
     #region Atributos Privados:
 
     private ItemLuces _luzCompra;
     private Button _botonCompra;
+    private BotonCompra _botonCompraComponente;
     #endregion
 
     #region Métodos Básicos:
     private void Awake()
     {
         _botonCompra = GetComponent<Button>();
-        _botonCompra.onClick.AddListener(() => AlRealizarCompra?.Invoke(LuzCompra));
+        _botonCompraComponente = GetComponent<BotonCompra>();
+        _botonCompra.onClick.AddListener(() => AlRealizarCompra?.Invoke(_botonCompraComponente));
 
     }
     #endregion

@@ -46,19 +46,17 @@ public class EventSystemOrbe : MonoBehaviour
         _sistemaDeMezcla.ItemGenerado += (item) => AlGenerarItem(item);
 
         //3. Al Usar, vender y destruir items inventario:
-        _uiOrbe.AlPulsarBotonUsar += (item, descripcionItemsText, arraybotonesItems) => AlUsarItem(item, descripcionItemsText, arraybotonesItems);
-            
-        
+        _uiOrbe.AlPulsarBotonUsar += (item, descripcionItemsText, arraybotonesItems) => AlUsarItem(item, descripcionItemsText, arraybotonesItems);          
         _uiOrbe.AlPulsarBotonVender += (item, descripcionItemsText, arraybotonesItems) => AlVenderItem(item, descripcionItemsText, arraybotonesItems);
         SuscribiendomeALosEventosItems(_uiOrbe.ArrayBotonesInventario);
 
         //4. Configuraciones de la tienda:
         _uiOrbe.AlAccederALaTienda += (textoItemTienda) => AccedemosALaTienda(textoItemTienda);
-        _uiOrbe.ComprandoLuz += (luz, textoTienda, arrayLuces) => ComprandoItem(luz, textoTienda, arrayLuces);
+        _uiOrbe.ComprandoLuz += (luz, textoTienda, arrayLuces, cantidadAComprar, textoCantidad) => ComprandoItem(luz, textoTienda, arrayLuces, cantidadAComprar, textoCantidad);
 
     }
 
-    #region 1. Añadir y quitar ingrdientes Orbe:
+    #region 1. Añadir y quitar ingredientes Orbe:
     private void AñadesIngredienteOrbe(ItemLuces luz, BotonIngrediente botonLuz, BotonIngredientesMezcla[]arrayBotones )
 	{
         _mezclaIngredientes.AñadoIngredienteALaOrbe(luz, botonLuz, arrayBotones);
@@ -130,7 +128,6 @@ public class EventSystemOrbe : MonoBehaviour
                     DestruirItem(arrayBotonesItems, item);
                     DestruirItem(arrayBotonesItems, item.ObjetoCombible);
                     _uiOrbe.LimpiarItemSeleccionado();
-                    Debug.Log("Llega al final combinable");
                 };
             }
             else if (item is IUsarItemOrbe ItemUsable)
@@ -141,7 +138,6 @@ public class EventSystemOrbe : MonoBehaviour
                     UsarItemUsable(energia);
                     DestruirItem(arrayBotonesItems, item);
                     _uiOrbe.LimpiarItemSeleccionado();
-                    Debug.Log("Llega al final usable");
                 };
             }
                 
@@ -153,7 +149,6 @@ public class EventSystemOrbe : MonoBehaviour
                     alGenerarArraydeItems(arrayItemsObtenidos);
                     DestruirItem(arrayBotonesItems, item);
                     _uiOrbe.LimpiarItemSeleccionado();
-                    Debug.Log("Llega al final contenedor");
                 };
        
             }        
@@ -182,10 +177,8 @@ public class EventSystemOrbe : MonoBehaviour
 
     private void UsarItemUsable(int energia)
     {
-        Debug.Log(_jugador.EnergiaJugador + "primero");
         _jugador.GestionandoEnergia(energia);
         ActualizacionMonedasYEnergia();
-        Debug.Log(_jugador.EnergiaJugador + "segundo");
     }
 
     private void AlCombinarItems(ItemsInventario itemResultante)
@@ -238,17 +231,33 @@ public class EventSystemOrbe : MonoBehaviour
         }
     }
 
-    private void ComprandoItem(ItemLuces luz, TextMeshProUGUI textoTienda, BotonIngrediente[] lucesIngredientes)
+    private void ComprandoItem(BotonCompra botonCompra, TextMeshProUGUI textoTienda, BotonIngrediente[] lucesIngredientes, int cantidadAComprar, TextMeshProUGUI textoCantidad)
     {
-        _jugador.GestionandoMonedas(-luz.PrecioDeCompra);
-        textoTienda.text = "Compraste una " + luz.Nombre + " por " + luz.PrecioDeCompra + " monedas.";
-        ActualizacionMonedasYEnergia();
-
-        for(int i = 0; i< lucesIngredientes.Length; i++)
+        if (botonCompra.LuzCompra != null)
         {
-            if (lucesIngredientes[i].ItemLuz.Nombre == luz.Nombre) lucesIngredientes[i].ItemLuz.Cantidad += 1;
-        }
+            if (_jugador.Monedas >= botonCompra.LuzCompra.PrecioDeCompra * cantidadAComprar)
+            {
+                _jugador.GestionandoMonedas(-botonCompra.LuzCompra.PrecioDeCompra * cantidadAComprar);
+                textoTienda.text = "Compraste una " + botonCompra.LuzCompra.Nombre + " por " + botonCompra.LuzCompra.PrecioDeCompra + " monedas.";
+                ActualizacionMonedasYEnergia();
 
+                for (int i = 0; i < lucesIngredientes.Length; i++)
+                {
+                    if (lucesIngredientes[i].ItemLuz.Nombre == botonCompra.LuzCompra.Nombre) botonCompra.LuzCompra.Cantidad += 1 * cantidadAComprar;
+                    lucesIngredientes[i].ActualizarCantidad();
+                }
+
+                botonCompra.LuzCompra = null;
+                textoCantidad.text = "";
+                cantidadAComprar = 0;
+            }
+            else textoTienda.text = "No tienes monedas suficientes.";
+        }
+        else
+        {
+            textoTienda.text = "";
+            return;
+        }
     }
 
     #endregion

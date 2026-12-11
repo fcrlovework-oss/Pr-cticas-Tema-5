@@ -53,8 +53,6 @@ public class SitemaOrbe : MonoBehaviour
             botonIngredienteItem.ItemLuz.Cantidad += 1;
             botonIngredienteItem.ActualizarCantidad();
         }
-
-
     }
     #endregion
 }

@@ -67,6 +67,10 @@ namespace ItemsOrbeDeseos
                             AlCombinarItems?.Invoke(ObjetoResultante, itemsInventario[i].ItemInventario);
                             break;
                         }
+                        else if(this is IUsarItemOrbe itemUsable)
+                        {
+                            itemUsable.Usar(descripcionTexto);
+                        }
                         else descripcionTexto.text = "No tienes el Item combinable...";
                     }
                 }                   

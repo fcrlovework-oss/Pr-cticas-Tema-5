@@ -21,7 +21,7 @@ public class UIControlerOrbe : MonoBehaviour
     public event Action<ItemsInventario, TextMeshProUGUI, BotonItemInventario[]> AlPulsarBotonUsar;
     public event Action<ItemsInventario, TextMeshProUGUI, BotonItemInventario[]> AlPulsarBotonVender;
     public event Action <TextMeshProUGUI> AlAccederALaTienda;
-    public event Action <ItemLuces, TextMeshProUGUI, BotonIngrediente[]> ComprandoLuz;
+    public event System.Action <BotonCompra, TextMeshProUGUI, BotonIngrediente[], int, TextMeshProUGUI> ComprandoLuz;
     //public event Action  AlPulsarbotonInventario;
 
     #endregion
@@ -34,7 +34,7 @@ public class UIControlerOrbe : MonoBehaviour
     [Header("Panel Ingredientes")]
     [SerializeField]private BotonIngrediente _prefabBotonIngrediente;
     [SerializeField]private Transform _panelIngredientes;
-    private BotonIngrediente[] _lucesIgredientes = new BotonIngrediente[5];
+    private BotonIngrediente[] _lucesIgredientes;
 
     [Header("Panel Orbe")]
     [SerializeField]private BotonIngredientesMezcla [] _ingredienteMezcla = new BotonIngredientesMezcla[2];
@@ -58,31 +58,36 @@ public class UIControlerOrbe : MonoBehaviour
     [SerializeField]private Transform _panelTienda;
     [SerializeField]private BotonItemTienda _prefabBotonItemTienda;
     [SerializeField]private TextMeshProUGUI _descripcionItemsTienda;
+    [SerializeField]private TextMeshProUGUI _descripcionCantidadAComprar;
     [SerializeField]private BotonCompra _botonDeCompra;
+    private int _cantidadAComprar;
 
     #endregion
 
     #region Métodos Básicos:
     private void Awake()
     {
+        _cantidadAComprar = 0;
         _arrayBotonesInventario = new BotonItemInventario[12];
+        _lucesIgredientes = new BotonIngrediente[5];
         _botonMezclar = _mezclamosIngredientes.GetComponent<Button>();
         _mezclamosIngredientes.AlMezclar += () => AlPulsarbotonMezcla?.Invoke(_ingredienteMezcla[0], _ingredienteMezcla[1], _mezclamosIngredientes, _arrayBotonesInventario);
         _botonUsar.AlpulsarBoton += () => AlPulsarBotonUsar?.Invoke(_itemActual, _descripcionItems, _arrayBotonesInventario);
         _botonVender.AlpulsarBoton += () => AlPulsarBotonVender?.Invoke(_itemActual, _descripcionItems, _arrayBotonesInventario);
         _botonAccesoTienda.onClick.AddListener(() => CambioInventario_Tienda(_botonAccesoTienda));
         _botonAccesoInventario.onClick.AddListener(() => CambioInventario_Tienda(_botonAccesoInventario));
-        _botonDeCompra.AlRealizarCompra += (luzseleccionada) => ComprandoLuz(luzseleccionada, _descripcionItemsTienda, _lucesIgredientes);
+        _botonDeCompra.AlRealizarCompra += (botonCompra) => ComprandoLuz(botonCompra, _descripcionItemsTienda, _lucesIgredientes, _cantidadAComprar, _descripcionCantidadAComprar);
     }
     #endregion
 
     #region Métodos Privados:
     private void CambioInventario_Tienda(Button botonPulsado)
     {
-        if (botonPulsado == _botonAccesoTienda)
+        if (botonPulsado == _botonAccesoTienda) //Accedes a la tienda
         {
             if (!_panelPrincipalTienda.gameObject.activeSelf)
             {
+                _descripcionItems.text = "";
                 _panelPrincipalTienda.gameObject.SetActive(true);
                 AlAccederALaTienda?.Invoke(_descripcionItemsTienda);
                 _botonMezclar.interactable = false;
@@ -95,6 +100,7 @@ public class UIControlerOrbe : MonoBehaviour
         {
             if(!_panelPrincipalInventario.gameObject.activeSelf)
             {
+                _descripcionItemsTienda.text = "";
                 _panelPrincipalInventario.gameObject.SetActive(true);
                 _botonMezclar.interactable = true;
                 _panelPrincipalTienda.gameObject.SetActive(false);
@@ -126,7 +132,7 @@ public class UIControlerOrbe : MonoBehaviour
     }
     public void BotonesTienda(ItemLuces[] arrayLuces, TextMeshProUGUI descripcionItemTienda)
     {
-        for (int i = 0; i < arrayLuces.Length; i++)
+       for (int i = 0; i < arrayLuces.Length; i++)
         {
             BotonItemTienda botonTienda = Instantiate(_prefabBotonItemTienda, _panelTienda);
             botonTienda.LuzCompra = arrayLuces[i];
@@ -134,9 +140,12 @@ public class UIControlerOrbe : MonoBehaviour
             { 
                 botonTienda.AñadirDescripcion(descripcionItemTienda);
                 _botonDeCompra.LuzCompra = luzSeleccionada;
+                _cantidadAComprar += 1;
+                _descripcionCantidadAComprar.text = "Estás comprando... " + _cantidadAComprar;
 
             };
-        }
+            _cantidadAComprar =0;
+       }
     }
 
 
